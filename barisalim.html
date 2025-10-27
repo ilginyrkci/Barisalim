@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum - Barışalım Mı?</title>
+    <style>
+        body {
+            /* Bu kısım aynı kaldı */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; 
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60; 
+            margin-bottom: 30px;
+            position: relative; 
+            z-index: 10;
+        }
+
+        .butonlar {
+            /* Bu konteyner sadece 'Evet' butonunu merkezlemek için kaldı */
+            position: relative; 
+            width: auto;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px; 
+            font-size: 20px;
+            border: none;
+            border-radius: 50px; 
+            cursor: pointer;
+            transition: background-color 0.3s;
+            z-index: 5;
+        }
+
+        #evetButonu {
+            background-color: #4caf50; 
+            color: white;
+            /* Evet butonu relative kalmalı */
+            position: relative;
+            margin: 0 50px; 
+        }
+
+        /* HAYIR BUTONU İÇİN YAPILAN DEĞİŞİKLİKLER */
+        #hayirButonu {
+            background-color: #f44336; 
+            color: white;
+            
+            /* İlk başta 'Evet' butonunun yanına hizalamak için: */
+            position: absolute; /* 'body'nin merkezine göre konumlanacak */
+            top: 50%; /* Dikeyde ekranın ortası */
+            left: 55%; /* Yatayda ekranın ortasının biraz sağı (Evet'in yanı) */
+            transform: translate(50%, -50%); /* Butonun kendi boyutuna göre merkezi ayarla */
+            
+            /* Kaçış ayarları */
+            transition: all 0.3s ease-out; 
+            z-index: 10; /* Başlığın bile üstünde olsun */
+        }
+        
+        #hayirButonu:hover {
+             transform: translate(50%, -50%) scale(0.9); /* İlk konumun translatelerini koru ve küçült */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sevgilim Lütfen barışalım mı? ❤️</h1>
+
+    <div class="butonlar">
+        <button id="evetButonu" onclick="evetCevabi()">Evet, Barışalım!</button>
+    </div>
+
+    <button id="hayirButonu" onmouseover="butonuKacir()">Hayır</button>
+
+    <script>
+        const hayirButonu = document.getElementById('hayirButonu');
+        
+        function butonuKacir() {
+            // Ekranın kullanılabilir genişlik ve yüksekliğini al
+            const ekranGenisligi = window.innerWidth;
+            const ekranYuksekligi = window.innerHeight;
+
+            // Butonun boyutlarını al (Dışarı taşmayı engellemek için)
+            const butonGenisligi = hayirButonu.offsetWidth;
+            const butonYuksekligi = hayirButonu.offsetHeight;
+
+            // Yeni rastgele pozisyonlar hesapla (Tüm ekrana kaçacak)
+            const tampon = 20;
+
+            const yeniSol = Math.floor(Math.random() * (ekranGenisligi - butonGenisligi - 2 * tampon)) + tampon;
+            const yeniUst = Math.floor(Math.random() * (ekranYuksekligi - butonYuksekligi - 2 * tampon)) + tampon;
+
+            // Butonun yeni pozisyonunu ayarla
+            // İlk konumlandırmada kullanılan 'left' ve 'top' ile çalışması için 'position: fixed' kullanıldı.
+            // Fakat ilk konumu 'absolute' ile ayarladığımız için buradaki değerler bozulabilir.
+            // En iyisi **Kaçarken** `position: fixed` olarak değiştirmek ve rastgele konuma atamak.
+            
+            hayirButonu.style.position = 'fixed'; // Kaçış anında ekrana sabitlenir
+            hayirButonu.style.left = yeniSol + 'px';
+            hayirButonu.style.top = yeniUst + 'px';
+            
+            // Kaçarken dönüş ve küçülme efekti için transform ayarları
+            hayirButonu.style.transform = `scale(0.8) rotate(${Math.random() * 360}deg)`; 
+            
+            // İlk konumlandırmadaki right, left ayarları ve hover efekti için resetleme
+            hayirButonu.style.right = 'auto'; 
+        }
+        
+        function evetCevabi() {
+            // "Evet" cevabı sonrası butonları kaybet ve güzel bir mesaj göster
+            document.body.innerHTML = `
+                <h1 style="color:#d81b60; font-size: 3em;">
+                    BARIŞTIK! Seni çok seviyorum! 🥳
+                </h1>
+                <p style="font-size: 1.5em;">Biliyordum seni çok seviyorum Kocam da kocammm ❤️</p>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
